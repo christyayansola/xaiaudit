@@ -1,0 +1,419 @@
+{
+  "findings": [
+    {
+      "check": "Exactness",
+      "status": "good",
+      "headline": "SHAP values add up to the model's predictions exactly.",
+      "details": {
+        "max_error": 3.2099209956726327e-09
+      }
+    },
+    {
+      "check": "Explainer agreement (global)",
+      "status": "good",
+      "headline": "SHAP and LIME rank features with Spearman \u03c1 = 0.95 (strong) and share 4 of their top 5 features.",
+      "details": {
+        "spearman_rho": 0.9461538461538461,
+        "jaccard_top5": 0.6666666666666666,
+        "bootstrap_rho_range": [
+          0.93,
+          0.9569230769230769
+        ]
+      }
+    },
+    {
+      "check": "Explainer agreement (per instance)",
+      "status": "poor",
+      "headline": "For 66% of instances the explainers share 3 or fewer of their top 5 features; LIME's local fit averages R\u00b2 = 0.35.",
+      "details": {
+        "shared_topk_distribution": {
+          "0": 0,
+          "1": 5,
+          "2": 61,
+          "3": 265,
+          "4": 163,
+          "5": 6
+        },
+        "local_rank_rho_mean": 0.7853046153846153,
+        "sign_agreement_topk_mean": 0.9916
+      }
+    },
+    {
+      "check": "Explainer uncertainty",
+      "status": "good",
+      "headline": "Rankings stay at \u03c1 \u2265 0.995 across SHAP background sets and \u03c1 \u2265 0.989 across LIME seeds; per-instance attribution SD is 0.0013 (SHAP) vs 0.0046 (LIME).",
+      "details": {
+        "shap_background_rho_min": 0.9953846153846154,
+        "lime_seed_rho_min": 0.9892307692307692,
+        "shap_instance_sd": 0.0012810971260288969,
+        "lime_instance_sd": 0.004615849055960079
+      }
+    },
+    {
+      "check": "Stability (model frozen)",
+      "status": "good",
+      "headline": "Under input noise up to 10% of SD, global rankings stay at \u03c1 \u2265 0.995 and the top 5 never changes.",
+      "details": {
+        "relative_change_median_by_type": {
+          "LIME/categorical": 0.126,
+          "LIME/numeric": 0.279,
+          "SHAP/categorical": 0.19,
+          "SHAP/numeric": 0.258
+        },
+        "local_rank_rho_min": 0.9394246153846154
+      }
+    },
+    {
+      "check": "Retraining sensitivity",
+      "status": "caution",
+      "headline": "Equally specified refits agree with this model's SHAP ranking at mean \u03c1 = 0.937 while AUROC varies by SD 0.004; the top 10 changes in 10 of 10 refits.",
+      "details": {
+        "refit_rho_mean": 0.937,
+        "refit_rho_min": 0.8738461538461537,
+        "refit_topk_changed": 10,
+        "refit_auroc_sd": 0.0035205398864546116
+      }
+    }
+  ],
+  "global_importance": [
+    {
+      "feature": "age",
+      "shap_importance": 0.19993066983225308,
+      "lime_importance": 0.27490499620159226,
+      "shap_rank": 1,
+      "lime_rank": 1,
+      "shap_rank_lo": 1.0,
+      "shap_rank_hi": 1.0,
+      "lime_rank_lo": 1.0,
+      "lime_rank_hi": 1.0
+    },
+    {
+      "feature": "waist_cm",
+      "shap_importance": 0.04370982568123776,
+      "lime_importance": 0.059189246982340106,
+      "shap_rank": 2,
+      "lime_rank": 4,
+      "shap_rank_lo": 2.0,
+      "shap_rank_hi": 2.0,
+      "lime_rank_lo": 3.0,
+      "lime_rank_hi": 5.0
+    },
+    {
+      "feature": "fam_hx_diabetes",
+      "shap_importance": 0.031075451596583828,
+      "lime_importance": 0.06006529652273301,
+      "shap_rank": 3,
+      "lime_rank": 3,
+      "shap_rank_lo": 3.0,
+      "shap_rank_hi": 4.0,
+      "lime_rank_lo": 3.0,
+      "lime_rank_hi": 4.0
+    },
+    {
+      "feature": "daytime_sleepiness",
+      "shap_importance": 0.030949758712401104,
+      "lime_importance": 0.03370987928543115,
+      "shap_rank": 4,
+      "lime_rank": 7,
+      "shap_rank_lo": 3.0,
+      "shap_rank_hi": 4.0,
+      "lime_rank_lo": 7.0,
+      "lime_rank_hi": 7.0
+    },
+    {
+      "feature": "fam_hx_asthma",
+      "shap_importance": 0.023330532139829552,
+      "lime_importance": 0.056341428447384205,
+      "shap_rank": 5,
+      "lime_rank": 5,
+      "shap_rank_lo": 5.0,
+      "shap_rank_hi": 5.0,
+      "lime_rank_lo": 4.0,
+      "lime_rank_hi": 5.0
+    },
+    {
+      "feature": "bmi",
+      "shap_importance": 0.01806898083023717,
+      "lime_importance": 0.022536106900925522,
+      "shap_rank": 6,
+      "lime_rank": 9,
+      "shap_rank_lo": 6.0,
+      "shap_rank_hi": 8.0,
+      "lime_rank_lo": 9.0,
+      "lime_rank_hi": 9.0
+    },
+    {
+      "feature": "smoking_status",
+      "shap_importance": 0.017289513517880373,
+      "lime_importance": 0.030550399984325884,
+      "shap_rank": 7,
+      "lime_rank": 8,
+      "shap_rank_lo": 6.0,
+      "shap_rank_hi": 8.0,
+      "lime_rank_lo": 8.0,
+      "lime_rank_hi": 8.0
+    },
+    {
+      "feature": "us_born",
+      "shap_importance": 0.01710870980471635,
+      "lime_importance": 0.041281598851716735,
+      "shap_rank": 8,
+      "lime_rank": 6,
+      "shap_rank_lo": 6.0,
+      "shap_rank_hi": 8.0,
+      "lime_rank_lo": 6.0,
+      "lime_rank_hi": 6.0
+    },
+    {
+      "feature": "marital",
+      "shap_importance": 0.01368375446956876,
+      "lime_importance": 0.017750560701749678,
+      "shap_rank": 9,
+      "lime_rank": 10,
+      "shap_rank_lo": 9.0,
+      "shap_rank_hi": 10.274999999999999,
+      "lime_rank_lo": 10.0,
+      "lime_rank_hi": 10.549999999999997
+    },
+    {
+      "feature": "snoring_freq",
+      "shap_importance": 0.013154645362830347,
+      "lime_importance": 0.016093227092076827,
+      "shap_rank": 10,
+      "lime_rank": 12,
+      "shap_rank_lo": 9.0,
+      "shap_rank_hi": 11.0,
+      "lime_rank_lo": 10.725,
+      "lime_rank_hi": 13.0
+    },
+    {
+      "feature": "fam_hx_heart_attack",
+      "shap_importance": 0.012191011088258891,
+      "lime_importance": 0.0643175847083417,
+      "shap_rank": 11,
+      "lime_rank": 2,
+      "shap_rank_lo": 9.725,
+      "shap_rank_hi": 12.0,
+      "lime_rank_lo": 2.0,
+      "lime_rank_hi": 2.0
+    },
+    {
+      "feature": "mvpa_min_week",
+      "shap_importance": 0.011353249999563818,
+      "lime_importance": 0.015356565240082436,
+      "shap_rank": 12,
+      "lime_rank": 13,
+      "shap_rank_lo": 11.0,
+      "shap_rank_hi": 12.0,
+      "lime_rank_lo": 12.0,
+      "lime_rank_hi": 13.0
+    },
+    {
+      "feature": "sex",
+      "shap_importance": 0.008118937002833974,
+      "lime_importance": 0.016423372538714755,
+      "shap_rank": 13,
+      "lime_rank": 11,
+      "shap_rank_lo": 13.0,
+      "shap_rank_hi": 13.0,
+      "lime_rank_lo": 11.0,
+      "lime_rank_hi": 12.0
+    },
+    {
+      "feature": "sleep_hours",
+      "shap_importance": 0.006945590405242544,
+      "lime_importance": 0.007032666687213816,
+      "shap_rank": 14,
+      "lime_rank": 15,
+      "shap_rank_lo": 14.0,
+      "shap_rank_hi": 14.0,
+      "lime_rank_lo": 14.0,
+      "lime_rank_hi": 15.0
+    },
+    {
+      "feature": "drinks_per_week",
+      "shap_importance": 0.005881673839905068,
+      "lime_importance": 0.0071219883492936896,
+      "shap_rank": 15,
+      "lime_rank": 14,
+      "shap_rank_lo": 15.0,
+      "shap_rank_hi": 15.0,
+      "lime_rank_lo": 14.0,
+      "lime_rank_hi": 15.0
+    },
+    {
+      "feature": "pir",
+      "shap_importance": 0.005214977391222336,
+      "lime_importance": 0.006172262885459593,
+      "shap_rank": 16,
+      "lime_rank": 17,
+      "shap_rank_lo": 16.0,
+      "shap_rank_hi": 16.0,
+      "lime_rank_lo": 16.0,
+      "lime_rank_hi": 17.0
+    },
+    {
+      "feature": "diet_quality",
+      "shap_importance": 0.004388436105014139,
+      "lime_importance": 0.006190709410711752,
+      "shap_rank": 17,
+      "lime_rank": 16,
+      "shap_rank_lo": 17.0,
+      "shap_rank_hi": 17.0,
+      "lime_rank_lo": 16.0,
+      "lime_rank_hi": 17.0
+    },
+    {
+      "feature": "sedentary_min_day",
+      "shap_importance": 0.0038630233563317594,
+      "lime_importance": 0.00527230946329378,
+      "shap_rank": 18,
+      "lime_rank": 18,
+      "shap_rank_lo": 18.0,
+      "shap_rank_hi": 18.0,
+      "lime_rank_lo": 18.0,
+      "lime_rank_hi": 18.0
+    },
+    {
+      "feature": "fast_food_wk",
+      "shap_importance": 0.0021183871122061487,
+      "lime_importance": 0.004187035292532069,
+      "shap_rank": 19,
+      "lime_rank": 19,
+      "shap_rank_lo": 19.0,
+      "shap_rank_hi": 20.0,
+      "lime_rank_lo": 19.0,
+      "lime_rank_hi": 20.0
+    },
+    {
+      "feature": "race_eth",
+      "shap_importance": 0.0019522016053853486,
+      "lime_importance": 0.004137800842569221,
+      "shap_rank": 20,
+      "lime_rank": 20,
+      "shap_rank_lo": 19.0,
+      "shap_rank_hi": 20.0,
+      "lime_rank_lo": 19.0,
+      "lime_rank_hi": 20.0
+    },
+    {
+      "feature": "meals_not_home_wk",
+      "shap_importance": 0.0015124217042588384,
+      "lime_importance": 0.0032655115026413834,
+      "shap_rank": 21,
+      "lime_rank": 24,
+      "shap_rank_lo": 21.0,
+      "shap_rank_hi": 22.0,
+      "lime_rank_lo": 22.725,
+      "lime_rank_hi": 25.0
+    },
+    {
+      "feature": "milk_30d",
+      "shap_importance": 0.0014978760589378472,
+      "lime_importance": 0.0034544956274707734,
+      "shap_rank": 22,
+      "lime_rank": 22,
+      "shap_rank_lo": 21.0,
+      "shap_rank_hi": 22.0,
+      "lime_rank_lo": 21.0,
+      "lime_rank_hi": 24.0
+    },
+    {
+      "feature": "education",
+      "shap_importance": 0.0012155153043767043,
+      "lime_importance": 0.003295461510181111,
+      "shap_rank": 23,
+      "lime_rank": 23,
+      "shap_rank_lo": 23.0,
+      "shap_rank_hi": 24.0,
+      "lime_rank_lo": 21.725,
+      "lime_rank_hi": 24.275
+    },
+    {
+      "feature": "frozen_meals_30d",
+      "shap_importance": 0.0010615555631852624,
+      "lime_importance": 0.0035936108958132223,
+      "shap_rank": 24,
+      "lime_rank": 21,
+      "shap_rank_lo": 23.0,
+      "shap_rank_hi": 25.0,
+      "lime_rank_lo": 21.0,
+      "lime_rank_hi": 22.0
+    },
+    {
+      "feature": "ready_to_eat_30d",
+      "shap_importance": 0.0009143531705126382,
+      "lime_importance": 0.003167946261658735,
+      "shap_rank": 25,
+      "lime_rank": 25,
+      "shap_rank_lo": 24.0,
+      "shap_rank_hi": 25.0,
+      "lime_rank_lo": 23.0,
+      "lime_rank_hi": 25.0
+    }
+  ],
+  "metrics": {
+    "n_explained": 500,
+    "n_features": 25,
+    "shap_local_accuracy_max": 3.2099209956726327e-09,
+    "global_rho": 0.9461538461538461,
+    "global_jaccard_top5": 0.6666666666666666,
+    "global_jaccard_top10": 0.8181818181818182,
+    "global_rho_bootstrap": [
+      0.93,
+      0.9569230769230769
+    ],
+    "local_rank_rho_mean": 0.7853046153846153,
+    "local_shared_topk_dist": {
+      "0": 0,
+      "1": 5,
+      "2": 61,
+      "3": 265,
+      "4": 163,
+      "5": 6
+    },
+    "local_frac_shared_le_k_minus_2": 0.662,
+    "lime_r2_mean": 0.3470849869446246,
+    "shap_background_rho_min": 0.9953846153846154,
+    "lime_seed_rho_min": 0.9892307692307692,
+    "shap_instance_sd": 0.0012810971260288969,
+    "lime_instance_sd": 0.004615849055960079,
+    "perturb_global_rho_min": 0.9946153846153847,
+    "perturb_topk_unchanged": true,
+    "perturb_relative_change_median": {
+      "LIME/categorical": 0.126,
+      "LIME/numeric": 0.279,
+      "SHAP/categorical": 0.19,
+      "SHAP/numeric": 0.258
+    },
+    "refit_rho_mean": 0.937,
+    "refit_rho_min": 0.8738461538461537,
+    "refit_topk_changed": 10,
+    "refit_auroc_sd": 0.0035205398864546116
+  },
+  "config": {
+    "n_explain": 500,
+    "n_background": 200,
+    "background_sets": 5,
+    "lime_seeds": 3,
+    "lime_samples": 5000,
+    "n_bootstrap": 30,
+    "perturb_noise": [
+      0.05,
+      0.1
+    ],
+    "perturb_flip": 0.05,
+    "perturb_repeats": 1,
+    "n_refit": 10,
+    "top_k": [
+      5,
+      10
+    ],
+    "strong": 0.8,
+    "moderate": 0.6,
+    "seed": 2513981
+  },
+  "notes": [
+    "513 of 1645 instances with missing values were not explained (LIME cannot sample from incomplete rows)."
+  ]
+}

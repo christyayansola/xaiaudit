@@ -1,0 +1,25 @@
+ 90%|==================  | 450/500 [00:11<00:01]        98%|===================| 490/500 [00:12<00:00]        89%|==================  | 445/500 [00:11<00:01]        95%|=================== | 474/500 [00:11<00:00]        78%|================    | 391/500 [00:11<00:03]        86%|=================   | 428/500 [00:12<00:02]        93%|=================== | 467/500 [00:13<00:00]       Explaining 500 instances with 25 features
+SHAP done
+LIME seed 1/3 done
+LIME seed 2/3 done
+LIME seed 3/3 done
+perturbation 5% repeat 1 done
+perturbation 10% repeat 1 done
+refit 1/10 done
+refit 2/10 done
+refit 3/10 done
+refit 4/10 done
+refit 5/10 done
+refit 6/10 done
+refit 7/10 done
+refit 8/10 done
+refit 9/10 done
+refit 10/10 done
+                             check  status                                                                                                                                               headline
+                         Exactness    good                                                                                                 SHAP values add up to the model's predictions exactly.
+      Explainer agreement (global)    good                                                       SHAP and LIME rank features with Spearman ρ = 0.95 (strong) and share 4 of their top 5 features.
+Explainer agreement (per instance)    poor                                     For 66% of instances the explainers share 3 or fewer of their top 5 features; LIME's local fit averages R² = 0.35.
+             Explainer uncertainty    good Rankings stay at ρ ≥ 0.995 across SHAP background sets and ρ ≥ 0.989 across LIME seeds; per-instance attribution SD is 0.0013 (SHAP) vs 0.0046 (LIME).
+          Stability (model frozen)    good                                                      Under input noise up to 10% of SD, global rankings stay at ρ ≥ 0.995 and the top 5 never changes.
+            Retraining sensitivity caution Equally specified refits agree with this model's SHAP ranking at mean ρ = 0.937 while AUROC varies by SD 0.004; the top 10 changes in 10 of 10 refits.
+{'global_rho': 0.9461538461538461, 'local_frac_shared_le_k_minus_2': 0.662, 'lime_r2_mean': 0.3470849869446246, 'refit_rho_mean': 0.937, 'shap_local_accuracy_max': 3.2099209956726327e-09}
